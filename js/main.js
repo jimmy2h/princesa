@@ -29,6 +29,29 @@ $(document).ready(function() {
     // Detector de eventos del ratón
     window.addEventListener('mousemove', onMouseMove, false);
     
+    // Escuchador de scroll para sincronizar animación y entorno 3D
+    $(window).on('scroll', function() {
+        // Calcular porcentaje del scroll (0.0 a 1.0)
+        let scrollTop = $(this).scrollTop();
+        let docHeight = $(document).height();
+        let winHeight = $(window).height();
+        
+        let scrollableHeight = docHeight - winHeight;
+        let porcentajeScroll = scrollableHeight > 0 ? (scrollTop / scrollableHeight) : 0;
+        
+        // Asegurarse de que el valor está entre 0 y 1
+        porcentajeScroll = Math.max(0, Math.min(1, porcentajeScroll));
+        
+        // Enviar fluidamente a las funciones de Three.js si existen
+        if (typeof actualizarTransformacionPorScroll === 'function') {
+            actualizarTransformacionPorScroll(porcentajeScroll);
+        }
+        
+        if (typeof activarModoNocturno === 'function') {
+            activarModoNocturno(porcentajeScroll > 0.5);
+        }
+    });
+
     // Panel container interactions (para mantenerlo abierto al pasar el ratón)
     $('#customization-panel').on('mouseenter', function() {
         isPanelVisible = true;
@@ -38,6 +61,43 @@ $(document).ready(function() {
         isPanelVisible = false;
         checkAndHidePanel();
     });
+
+    // Observer para animar las tarjetas de texto al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelector('.glass-card').classList.add('visible');
+            } else {
+                entry.target.querySelector('.glass-card').classList.remove('visible');
+            }
+        });
+    }, { threshold: 0.4 }); // Dispara cuando el 40% de la escena es visible
+
+    document.querySelectorAll('.story-scene').forEach(scene => {
+        observer.observe(scene);
+    });
+
+    // Lógica del reproductor de música
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    let isMusicPlaying = false;
+
+    if (musicToggle && bgMusic) {
+        musicToggle.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                // Cambiar el icono visualmente (opcional)
+                musicToggle.textContent = '🎵'; 
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicToggle.classList.add('playing');
+                musicToggle.textContent = '⏸️';
+                isMusicPlaying = true;
+            }
+        });
+    }
 });
 
 function onMouseMove(event) {
@@ -46,7 +106,7 @@ function onMouseMove(event) {
     mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
     // Solo operar si la escena y la cámara están inicializadas
-    if (typeof scene !== 'undefined' && typeof camera !== 'undefined' && modelGroup) {
+    if (typeof scene !== 'undefined' && typeof camera !== 'undefined' && typeof modelGroup !== 'undefined' && modelGroup) {
         raycaster.setFromCamera(mouse, camera);
         
         // Intersectar con el grupo del modelo

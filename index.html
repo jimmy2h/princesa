@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuento Princesa - Entorno 3D</title>
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/main.css?v=5">
     
     <!-- jQuery 3.7.1 -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -12,10 +12,20 @@
     <!-- Three.js r128 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
-    <!-- GLTFLoader -->
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <!-- GLTFLoader y DRACOLoader -->
+    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 </head>
 <body>
+    <!-- Reproductor de música -->
+    <div id="music-player">
+        <button id="music-toggle" title="Reproducir/Pausar música">🎵</button>
+        <!-- Audio de fondo -->
+        <audio id="bg-music" loop>
+            <source src="assets/Princesa%20de%20Lino.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
     <!-- Contenedor del lienzo 3D -->
     <div id="canvas-container"></div>
     
@@ -30,8 +40,37 @@
         </div>
     </div>
 
-    <!-- Scripts de la aplicación -->
-    <script src="js/scene3d.js"></script>
-    <script src="js/main.js"></script>
+    <!-- Contenedor del guion narrativo -->
+    <div id="story-container">
+        <section class="story-scene" id="scene-1">
+            <div class="glass-card">
+                <h2>El Jardín de los Recuerdos</h2>
+                <p>En el corazón de un reino rodeado de valles flotantes y nubes de algodón, vivía una niña que siempre llevaba una sonrisa dibujada en el rostro. Su risa tenía el don de hacer florecer los campos, y no había un solo día en que no corriera feliz por los pasillos del gran palacio.</p>
+                <p>Antes de que el sol empiece a avanzar en el cielo, asómate a su ventana y descubre cómo luce la pequeña Princesa hoy...</p>
+            </div>
+        </section>
+        
+        <section class="story-scene" id="scene-2">
+            <div class="glass-card">
+                <h2>El Camino Real</h2>
+                <p>La felicidad de la pequeña no venía de las coronas de oro ni de los banquetes reales, sino de la maravillosa familia que la rodeaba. Acompañada siempre por su hermano mayor —su eterno protector, compañero de juegos y el primero en defenderla en cada travesura—, la princesa cruzaba los puentes del castillo.</p>
+                <p>Ambos compartían una profunda admiración por sus padres. Amaban con todo su corazón al Rey, un hombre sabio y bondadoso que gobernaba con justicia, y a la Reina mamá, cuyo tierno abrazo era el refugio más seguro de todo el reino. Juntos, los cuatro formaban un lazo inquebrantable.</p>
+            </div>
+        </section>
+        
+        <section class="story-scene" id="scene-3">
+            <div class="glass-card dark-card">
+                <h2>Bajo el Manto de Estrellas</h2>
+                <p>Al caer la tarde, el paisaje comenzó a transformarse. El sol se ocultó lentamente, dando paso a una noche mágica y serena. El cielo se tiñó de un azul profundo y las estrellas se encendieron una a una como pequeñas linternas de plata.</p>
+                <p>Bajo ese manto oscuro y protector, la pequeña princesa miró hacia la torre del castillo, sabiendo que mientras su hermano, su padre el Rey y la Reina mamá estuvieran a su lado, la noche siempre sería un espacio seguro para soñar y ser feliz.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Lógica de la interfaz y narración -->
+    <script src="js/main.js?v=14"></script>
+    
+    <!-- Motor gráfico y lógica 3D -->
+    <script src="js/scene3d.js?v=14"></script>
 </body>
 </html>
